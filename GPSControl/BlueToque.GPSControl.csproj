@@ -1,0 +1,73 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<OutputType>Library</OutputType>
+		<UseWindowsForms>true</UseWindowsForms>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<Title>BlueToque.GPSControl</Title>
+		<Description>Controls to display GPS data</Description>
+		<Version>1.25.0628.0</Version>
+		<Company>BlueToque Software</Company>
+		<Copyright>Copyright © BlueToque Software 2025</Copyright>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<SignAssembly>true</SignAssembly>
+		<AssemblyOriginatorKeyFile>Properties\BlueToque.GPSControl.snk</AssemblyOriginatorKeyFile>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<Compile Update="AGauge.cs">
+			<SubType>Component</SubType>
+		</Compile>
+		<Compile Update="CompassControl.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="AGauge2.cs">
+			<SubType>Component</SubType>
+		</Compile>
+		<Compile Update="CompassControl2.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="LocationControl.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="SatelliteControl.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="SatelliteListView.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="Schemas\GPSData.Generated.cs">
+			<AutoGen>True</AutoGen>
+			<DesignTime>True</DesignTime>
+			<DependentUpon>GPSData.xsd</DependentUpon>
+		</Compile>
+		<Compile Update="SpeedControl.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="TextControl.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="Schemas\GPSData.xsd">
+			<SubType>Designer</SubType>
+			<Generator>XsdCodeGenerator</Generator>
+			<LastGenOutput>GPSData.Generated.cs</LastGenOutput>
+			<CustomToolNamespace>BlueToque.GPSControl</CustomToolNamespace>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+		<Content Include="Schemas\GPSData.Generated.xml">
+			<DependentUpon>GPSData.xsd</DependentUpon>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+	  <PackageReference Include="BlueToque.NMEA" Version="2.25.1221" />
+	</ItemGroup>
+</Project>
