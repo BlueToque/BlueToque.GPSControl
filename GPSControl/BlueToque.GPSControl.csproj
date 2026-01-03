@@ -9,7 +9,7 @@
 	<PropertyGroup>
 		<Title>BlueToque.GPSControl</Title>
 		<Description>Controls to display GPS data</Description>
-		<Version>1.25.0628.0</Version>
+		<Version>1.25.0628.1</Version>
 		<Company>BlueToque Software</Company>
 		<Copyright>Copyright © BlueToque Software 2025</Copyright>
 	</PropertyGroup>
